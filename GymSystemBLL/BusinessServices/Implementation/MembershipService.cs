@@ -28,7 +28,7 @@ namespace GymSystemBLL.BusinessServices.Implementation
 
         public bool CreateMembership(CreateMembershipViewModel model)
         {
-            if (!IsMemberExists(model.MemberId) || !IsPlanExists(model.PlanId) || HasActiveMembership(model.MemberId))
+            if (!IsMemberExists(model.MemberId) || !IsPlanExists(model.PlanId) || !HasActiveMembership(model.MemberId))
                 return false;
 
             var membershipRepo = _unitOfWork.GetRepository<Membership>();

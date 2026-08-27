@@ -11,7 +11,7 @@ namespace GymSystemDAL.Entity
         #region Property
         //JoinDate==CreatedAt
 
-        public string? Photo { get; set; }  
+        public string Photo { get; set; } = null!;
         #endregion
 
 

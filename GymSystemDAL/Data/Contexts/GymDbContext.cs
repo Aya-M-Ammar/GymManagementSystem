@@ -1,4 +1,5 @@
 ﻿using GymSystemDAL.Entity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace GymSystemDAL.Data.Contexts
 {
-    public class GymDbContext:DbContext
+    public class GymDbContext:IdentityDbContext<ApplicationUser>
     {
 
         #region To Applay DI
@@ -27,7 +28,14 @@ namespace GymSystemDAL.Data.Contexts
         #endregion
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+          base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            modelBuilder.Entity<ApplicationUser>()
+                .Property(p => p.FName)
+                .HasColumnType("nvarchar(50)");
+            modelBuilder.Entity<ApplicationUser>()
+               .Property(p => p.LName)
+               .HasColumnType("nvarchar(50)");
         }
 
         public DbSet<Member>  Members { get; set; }

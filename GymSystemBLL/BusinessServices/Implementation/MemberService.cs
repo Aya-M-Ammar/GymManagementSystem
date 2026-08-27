@@ -21,12 +21,13 @@ namespace GymSystemBLL.BusinessServices.Implementation
         #region //Ask CLR To inject object from class Implement interface IUnit of Workk Pattern
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IAttachmentService _attachment;
 
-        public MemberService(IUnitOfWork unitOfWork, IMapper mapper)
+        public MemberService(IUnitOfWork unitOfWork, IMapper mapper,IAttachmentService attachment)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-
+           _attachment = attachment;
         }
         #endregion
 
@@ -70,15 +71,20 @@ namespace GymSystemBLL.BusinessServices.Implementation
 
             //Create Member in Database
 
-          
 
+            var photoname = _attachment.UpLoad("members", createMember.PhotoFile);
+            if (photoname == null) return false;
 
             var member = _mapper.Map<CreateMemberViewModel, Member>(createMember);
             member.HealthRecord = _mapper.Map<HealthRecordViewModel, HealthRecord>(createMember.HealthRecordViewModel);
-            // member.Photo=photoName;
+
+            member.Photo = photoname;
+
             _unitOfWork.GetRepository<Member>().Add(member);
 
             var isCreated = _unitOfWork.SaveChanges() > 0;
+            if (!isCreated)
+                _attachment.Delete(photoname, "members");
 
 
 
@@ -259,6 +265,10 @@ namespace GymSystemBLL.BusinessServices.Implementation
                 memberRepo.Delete(member); //Transaction
 
                 var isDeleted = _unitOfWork.SaveChanges() > 0;
+                if (isDeleted)
+                {
+                    _attachment.Delete(member.Photo, "members");
+                }
 
                 return isDeleted;
             }

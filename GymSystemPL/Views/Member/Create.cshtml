@@ -4,6 +4,9 @@
 @using GymSystemPL
 @using GymSystemPL.Models
 @model CreateMemberViewModel
+@{
+    ViewData["Title"] = "Member";
+}
 <header class="mb-4">
     <h3 class="text-primary-color">Add Member</h3>
 </header>
@@ -37,15 +40,15 @@
             </div>
             <div class="row g-3">
 
-               @*  <div class="mt-2">
+                <div class="mt-2">
                     <img id="photoPreview" src="#" alt="Photo Preview" style="max-width: 200px; display: none;"
                          class="img-thumbnail" />
-                </div> *@
-               @*  <label asp-for="PhotoFile" class="control-label">Profile Photo <span class="text-danger">*</span></label>
+                </div>
+                <label asp-for="PhotoFile" class="control-label">Profile Photo <span class="text-danger">*</span></label>
                 <input asp-for="PhotoFile" type="file" class="form-control" accept="image/*" id="photoInput" required />
-                <span asp-validation-for="PhotoFile" class="text-danger"></span> *@
-               @*  <small class="form-text text-muted">Max size: 5 MB. Allowed types: JPG, PNG, Jpeg (Required)</small>
-                *@ <div class="col-12 col-md-6">
+                <span asp-validation-for="PhotoFile" class="text-danger"></span>
+                <small class="form-text text-muted">Max size: 5 MB. Allowed types: JPG, PNG, Jpeg (Required)</small>
+                <div class="col-12 col-md-6">
                     <label class="form-label" asp-for="Name"></label>
                     <input asp-for="Name" type="text" class="form-control" />
                     <span asp-validation-for="Name" class="text-danger"></span>

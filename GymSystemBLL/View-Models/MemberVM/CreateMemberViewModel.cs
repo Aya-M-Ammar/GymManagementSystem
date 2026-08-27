@@ -1,5 +1,6 @@
 ﻿
 using GymSystemDAL.Entity.Enum;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -11,6 +12,9 @@ namespace GymSystemBLL.View_Models.MemberVm
 {
     public class CreateMemberViewModel
     {
+        [Required(ErrorMessage = "Photo is Required")]
+        [Display(Name="Profile Photo")]
+        public IFormFile PhotoFile { get; set; }
         [Required(ErrorMessage ="Name is Required")]
         [StringLength(50,MinimumLength =2,ErrorMessage ="Name must be between 2 and 50")]
         [RegularExpression(@"^[a-zA-Z\s]+$",ErrorMessage ="Name must contain letters or spaces only")]
@@ -57,7 +61,7 @@ namespace GymSystemBLL.View_Models.MemberVm
 
         [Required(ErrorMessage ="Health Record is Required")]
         public HealthRecordViewModel HealthRecordViewModel { get; set; }= null!;
-        public string? Photo { get; set; }
+
 
 
 
